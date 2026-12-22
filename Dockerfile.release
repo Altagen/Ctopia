@@ -1,6 +1,6 @@
 # Minimal production image built from pre-compiled binaries (CI only).
 # For local development, use the multi-stage Dockerfile instead.
-FROM alpine:3.21
+FROM alpine:3.23
 
 ARG TARGETARCH
 

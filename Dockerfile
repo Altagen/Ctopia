@@ -12,7 +12,7 @@ RUN npm run build
 # ─────────────────────────────────────────────────────────────
 # Stage 2 — Build Go binary (with embedded frontend)
 # ─────────────────────────────────────────────────────────────
-FROM golang:1.24-alpine AS builder
+FROM golang:1.26-alpine AS builder
 
 WORKDIR /app
 COPY go.mod go.sum ./
@@ -30,7 +30,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
 # ─────────────────────────────────────────────────────────────
 # Stage 3 — Minimal runtime image
 # ─────────────────────────────────────────────────────────────
-FROM alpine:3.21
+FROM alpine:3.23
 
 # ca-certificates: HTTPS pulls / TLS
 # docker-cli: required for `docker compose` commands
